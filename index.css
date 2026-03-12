@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F1E5AC;
+  --color-gold-dark: #A67C00;
+  --color-red-primary: #E63946;
+  --color-red-dark: #9B2226;
+}
+
+@keyframes fire-glow {
+  0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 68, 0, 0.4)) drop-shadow(0 0 30px rgba(255, 170, 0, 0.2)); }
+  50% { filter: drop-shadow(0 0 25px rgba(255, 68, 0, 0.7)) drop-shadow(0 0 45px rgba(255, 170, 0, 0.5)); }
+}
+
+.animate-fire {
+  animation: fire-glow 3s ease-in-out infinite;
+}
+
+.text-fire {
+  background: linear-gradient(to bottom, #FFFFFF 0%, #FFD700 50%, #FF4500 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white font-sans;
+  }
+}
+
+.glass {
+  @apply bg-black/80 backdrop-blur-md border border-gold/20 shadow-xl;
+}
+
+.nav-link {
+  @apply text-slate-300 hover:text-gold transition-colors font-medium;
+}
+
+.btn-primary {
+  @apply bg-gold text-black px-6 py-2 rounded-xl font-bold hover:bg-gold-light transition-all active:scale-95 shadow-lg shadow-gold/20;
+}
+
+.btn-red {
+  @apply bg-red-primary text-white px-6 py-2 rounded-xl font-bold hover:bg-red-dark transition-all active:scale-95 shadow-lg shadow-red-primary/20;
+}
+
+.input-field {
+  @apply w-full px-4 py-3 rounded-xl border border-gold/20 bg-slate-900 text-white focus:ring-2 focus:ring-gold focus:border-transparent outline-none transition-all;
+}
